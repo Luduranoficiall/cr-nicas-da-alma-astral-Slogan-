@@ -9,6 +9,7 @@ import { Difficulty, GameState, PlayerStats, RunSnapshot } from './game/types';
 import { DIFFICULTY_PRESETS } from './game/rules';
 import { sounds } from './game/audio';
 import { TitleScreen } from './components/TitleScreen';
+import { TouchControls } from './components/TouchControls';
 import { GameHUD } from './components/GameHUD';
 import { PauseModal } from './components/PauseModal';
 import { StageClearModal } from './components/StageClearModal';
@@ -318,6 +319,9 @@ export default function App() {
         />
       )}
 
+      {/* On-screen Touch Controls (mobile only, rendered only while playing) */}
+      {gameState === 'playing' && <TouchControls />}
+
       {/* Stage Clear Transition Modal */}
       {gameState === 'stage_clear' && (
         <StageClearModal
@@ -390,3 +394,4 @@ export default function App() {
     </div>
   );
 }
+

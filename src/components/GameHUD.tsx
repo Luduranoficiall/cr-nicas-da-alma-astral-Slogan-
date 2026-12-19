@@ -61,7 +61,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
     <div className="fixed inset-0 pointer-events-none select-none z-30 flex flex-col justify-between p-4 sm:p-6">
       
       {/* Top Perimeter Cluster */}
-      <div className="flex justify-between items-start">
+      <div className="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-start">
         
         {/* Top-Left: Player Vitality & Soul Cluster */}
         <div className="flex flex-col gap-2 p-3 rounded-xl bg-slate-950/80 border border-slate-800 pointer-events-auto">
@@ -124,7 +124,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
         </div>
 
         {/* Top-Right: Quick Control Buttons */}
-        <div className="flex items-center gap-2 pointer-events-auto">
+        <div className="flex items-center gap-2 pointer-events-auto self-end sm:self-auto flex-wrap justify-end">
           {/* Achievements Trigger */}
           <button
             onClick={onOpenAchievements}
@@ -215,3 +215,4 @@ export const GameHUD: React.FC<GameHUDProps> = ({
     </div>
   );
 };
+

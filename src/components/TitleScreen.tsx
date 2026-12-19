@@ -43,7 +43,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   }, [maxFloor]);
 
   return (
-    <div className="fixed inset-0 z-40 flex flex-col justify-between items-center p-4 sm:p-8 select-none bg-gradient-to-b from-slate-950/70 via-slate-950/85 to-slate-950 overflow-y-auto">
+    <div className="fixed inset-0 z-40 flex flex-col justify-between items-center p-4 pb-28 sm:p-8 select-none bg-gradient-to-b from-slate-950/70 via-slate-950/85 to-slate-950 overflow-y-auto">
       
       {/* Top Bar: Engine Tribute & Docs */}
       <div className="w-full max-w-5xl flex justify-between items-center text-xs">
@@ -166,6 +166,11 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             "{DIFFICULTY_PRESETS[currentDifficulty].description}"
           </div>
 
+          {/* Como Jogar: objetivo e controles visiveis antes da primeira acao */}
+          <div className="mt-3 pt-3 border-t border-slate-800/80 text-xs text-slate-300 leading-relaxed text-left">
+            <strong className="text-cyan-300">Como jogar:</strong> avance pelo andar, colete os fragmentos de alma ◆ e chegue ao portal no fim da fase para subir ao próximo andar. Derrote os guardiões nos andares de marco e o chefe no último andar. <strong className="text-cyan-300">No celular:</strong> use os botões na tela para mover, pular, atacar, lançar magia e esquivar. <strong className="text-cyan-300">No teclado:</strong> WASD ou setas movem, Espaço pula, J ataca, K magia, L esquiva.
+          </div>
+
           {/* Elevador Astral / Checkpoint Floor Selector */}
           <div className="mt-4 pt-3 border-t border-slate-800/80 flex flex-col items-center">
             <div className="flex items-center justify-between w-full text-xs text-slate-300 font-semibold mb-2">
@@ -226,9 +231,10 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
 
       {/* Flat Control Hint Line in Safe Margin */}
       <div className="text-xs text-slate-400 font-mono tracking-wide text-center">
-        WASD Move · Espaço Pula · J Ataque · K Magia · L Esquiva · Esc Pausa · H Manual
+        WASD Move · Espaço Pula · J Ataque · K Magia · L Esquiva · Esc Pausa · H Manual · No celular: botões na tela
       </div>
 
     </div>
   );
 };
+
